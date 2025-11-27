@@ -1,0 +1,38 @@
+CREATE TABLE IF NOT EXISTS Universes (
+    id INTEGER PRIMARY KEY,
+    obj_text VARCHAR(100) UNIQUE,
+    parent_id INTEGER,
+    FOREIGN KEY (parent_id) REFERENCES Universes(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS Notes (
+    id INTEGER PRIMARY KEY,
+    obj_text VARCHAR(254) UNIQUE,
+    universe_id INTEGER NOT NULL,
+    continuity_id INTEGER NOT NULL,
+    FOREIGN KEY (universe_id) REFERENCES Universes(id) ON DELETE CASCADE,
+    FOREIGN KEY (continuity_id) REFERENCES Universes(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS Tags (
+    id INTEGER PRIMARY KEY,
+    obj_text VARCHAR(100) UNIQUE,
+    is_category BIT NOT NULL,
+    menu_level INTEGER NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS NoteTags (
+    note_id INTEGER NOT NULL,
+    tag_id INTEGER NOT NULL,
+    FOREIGN KEY (note_id) REFERENCES Notes(id) ON DELETE CASCADE,
+    FOREIGN KEY (tag_id) REFERENCES Tags(id) ON DELETE CASCADE,
+    PRIMARY KEY (note_id, tag_id)
+);
+
+CREATE TABLE IF NOT EXISTS TagCategories (
+    tag_id INTEGER NOT NULL,
+    category_id INTEGER NOT NULL,
+    FOREIGN KEY (tag_id) REFERENCES Tags(id) ON DELETE CASCADE,
+    FOREIGN KEY (category_id) REFERENCES Tags(id) ON DELETE CASCADE,
+    PRIMARY KEY (tag_id, category_id)
+);
